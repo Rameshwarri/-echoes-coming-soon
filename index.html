@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echoes Collective Labs — Coming Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D6;
+    --ink: #1A1714;
+    --ink-soft: #3D3830;
+    --mauve: #9B8EA8;
+    --mauve-light: #C4B8CE;
+    --mauve-dark: #6B5F78;
+    --gold: #B8975A;
+    --gold-light: #D4B07A;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Ambient background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 20%, rgba(155, 142, 168, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(184, 151, 90, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(237, 230, 214, 0.6) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 2rem;
+    max-width: 680px;
+    width: 100%;
+  }
+
+  /* Spiral mark */
+  .mark {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 2.5rem;
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.7; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.04) rotate(180deg); }
+  }
+
+  /* Divider line */
+  .rule {
+    width: 48px;
+    height: 0.5px;
+    background: var(--mauve-light);
+    margin: 0 auto 2rem;
+    animation: fadeIn 1.2s ease forwards;
+    animation-delay: 0.3s;
+    opacity: 0;
+  }
+
+  .wordmark {
+    font-family: 'EB Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mauve-dark);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+  }
+
+  .headline {
+    font-family: 'EB Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7vw, 4.8rem);
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  .headline em {
+    font-style: italic;
+    color: var(--mauve);
+  }
+
+  .subheadline {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 2.8rem;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.35s;
+    opacity: 0;
+  }
+
+  .tagline {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+    letter-spacing: 0.08em;
+    color: var(--mauve);
+    margin-bottom: 3rem;
+    animation: fadeIn 1.2s ease forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+  }
+
+  /* Email form */
+  .notify-form {
+    display: flex;
+    gap: 0;
+    max-width: 400px;
+    margin: 0 auto 3.5rem;
+    border: 0.5px solid var(--mauve-light);
+    border-radius: 3px;
+    overflow: hidden;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+    background: rgba(245, 240, 232, 0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  .notify-form input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.85rem 1.2rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    letter-spacing: 0.03em;
+  }
+
+  .notify-form input::placeholder {
+    color: var(--mauve-light);
+  }
+
+  .notify-form button {
+    border: none;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.85rem 1.4rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .notify-form button:hover {
+    background: var(--mauve-dark);
+  }
+
+  .success-msg {
+    display: none;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--mauve-dark);
+    margin-bottom: 3.5rem;
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  /* Bottom ornament */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    animation: fadeIn 1.5s ease forwards;
+    animation-delay: 0.9s;
+    opacity: 0;
+  }
+
+  .ornament-line {
+    width: 40px;
+    height: 0.5px;
+    background: var(--mauve-light);
+  }
+
+  .ornament-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--mauve-light);
+  }
+
+  .footer-text {
+    margin-top: 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--mauve-light);
+    text-transform: uppercase;
+    animation: fadeIn 1.5s ease forwards;
+    animation-delay: 1s;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 480px) {
+    .notify-form {
+      flex-direction: column;
+      border-radius: 3px;
+    }
+    .notify-form input {
+      border-bottom: 0.5px solid var(--mauve-light);
+    }
+    .notify-form button {
+      padding: 0.85rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Flower of Life sacred geometry mark -->
+  <svg class="mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Outer boundary circle -->
+    <circle cx="50" cy="50" r="48" stroke="#C4B8CE" stroke-width="0.5"/>
+
+    <!-- Flower of Life: center + 6 surrounding petals, r=16, offset=16 -->
+    <!-- Each petal = two intersecting circles. We draw all 7 circles (center + 6 at 60° increments) -->
+
+    <!-- Center circle -->
+    <circle cx="50" cy="50" r="16" stroke="#9B8EA8" stroke-width="0.8" fill="none"/>
+
+    <!-- 6 surrounding circles at radius=16 from center, every 60° -->
+    <!-- 0°   → (66, 50) -->
+    <circle cx="66" cy="50" r="16" stroke="#9B8EA8" stroke-width="0.8" fill="none"/>
+    <!-- 60°  → (58, 63.86) -->
+    <circle cx="58" cy="63.86" r="16" stroke="#9B8EA8" stroke-width="0.8" fill="none"/>
+    <!-- 120° → (42, 63.86) -->
+    <circle cx="42" cy="63.86" r="16" stroke="#9B8EA8" stroke-width="0.8" fill="none"/>
+    <!-- 180° → (34, 50) -->
+    <circle cx="34" cy="50" r="16" stroke="#9B8EA8" stroke-width="0.8" fill="none"/>
+    <!-- 240° → (42, 36.14) -->
+    <circle cx="42" cy="36.14" r="16" stroke="#9B8EA8" stroke-width="0.8" fill="none"/>
+    <!-- 300° → (58, 36.14) -->
+    <circle cx="58" cy="36.14" r="16" stroke="#9B8EA8" stroke-width="0.8" fill="none"/>
+
+    <!-- Outer ring: 6 more circles at radius=32 from center -->
+    <circle cx="82" cy="50" r="16" stroke="#C4B8CE" stroke-width="0.4" fill="none"/>
+    <circle cx="66" cy="77.71" r="16" stroke="#C4B8CE" stroke-width="0.4" fill="none"/>
+    <circle cx="34" cy="77.71" r="16" stroke="#C4B8CE" stroke-width="0.4" fill="none"/>
+    <circle cx="18" cy="50" r="16" stroke="#C4B8CE" stroke-width="0.4" fill="none"/>
+    <circle cx="34" cy="22.29" r="16" stroke="#C4B8CE" stroke-width="0.4" fill="none"/>
+    <circle cx="66" cy="22.29" r="16" stroke="#C4B8CE" stroke-width="0.4" fill="none"/>
+
+    <!-- Center dot -->
+    <circle cx="50" cy="50" r="1.5" fill="#9B8EA8"/>
+  </svg>
+
+  <p class="wordmark">Echoes Collective Labs</p>
+
+  <div class="rule"></div>
+
+  <h1 class="headline">Something <em>rare</em><br>is taking shape.</h1>
+
+  <p class="subheadline">A new kind of intelligence. Coming soon.</p>
+
+  <p class="tagline">Be the first to know when we open our doors.</p>
+
+  <div class="notify-form" id="form-wrap">
+    <input type="email" id="email-input" placeholder="your@email.com" />
+    <button onclick="handleNotify()">Notify me</button>
+  </div>
+
+  <p class="success-msg" id="success-msg">
+    You're on the list. We'll be in touch. ✦
+  </p>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-dot"></div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <p class="footer-text">Mumbai &nbsp;·&nbsp; 2025</p>
+
+</div>
+
+<script>
+function handleNotify() {
+  const input = document.getElementById('email-input');
+  const form = document.getElementById('form-wrap');
+  const success = document.getElementById('success-msg');
+  if (input.value && input.value.includes('@')) {
+    form.style.display = 'none';
+    success.style.display = 'block';
+  } else {
+    input.style.borderBottom = '1px solid #D85A30';
+    input.focus();
+  }
+}
+document.getElementById('email-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') handleNotify();
+});
+</script>
+
+</body>
+</html>
